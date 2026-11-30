@@ -1,7 +1,6 @@
 ---
 name: review-loop
 description: Have one independent reviewer check a change over a few rounds, and fix what it finds without growing the change. Use when the user says "review loop".
-compatibility: Needs the models file that the setup-pakstack skill writes.
 ---
 
 # review-loop
@@ -29,11 +28,11 @@ Find the base after `git fetch origin`:
 - PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch only if clean. Confirm `HEAD` is the PR head, or ahead only by this change. Base: `git merge-base HEAD origin/<baseRefName>`.
 - Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base the user names, or `HEAD` for uncommitted changes only.
 
-The change is base to working tree in those paths, with untracked files. Use one diff command all rounds. State intent and out-of-scope in 1-2 sentences. Run covering checks. Do not send code this change breaks. Note missing or pre-failing checks in the brief.
+The change is base to working tree in those paths, with untracked files. Use one diff command all rounds. State intent and out-of-scope in 1-2 sentences. Run covering checks. Do not send code this change breaks. If you already see a bug in the change, fix it before the first round; don't hold it back to see whether the reviewer finds it, because that spends a round on something you know. Note missing or pre-failing checks in the brief.
 
 ## 2. Start the reviewer
 
-Read `~/.config/pakstack/models.md`, which the `setup-pakstack` skill writes, and choose the reviewer by it. Do not substitute a model. If the file is missing, ask the user to run `setup-pakstack`.
+Load the `delegate` skill and use the reviewer it names, on the model and effort it gives, unless the user named one. Do not substitute a model.
 
 In T3 Code, use `delegate_task` every round (`role: "review"`, `mode: "async"`). Save `taskId`. New `clientRequestId` per round. `childThreadId` is storage, not the next target. Do not use `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review. If T3 tools are not listed, try one direct `orchestrator_capabilities` call before you treat this as outside T3.
 
@@ -79,8 +78,6 @@ Agreed: APPROVE on the current behavior diff, no blocker or should open, no conc
 
 Do not push during the loop. Push after agreement only if the user asked to push, ship, or update the PR. If the work ends in a pull request, add this to its description, before the model and harness line at the end:
 
-`Reviewed with review-loop: <N> rounds with <model>. Verdict: approved`.
+`Reviewed with review-loop: <N> rounds with <model> at <effort>. Verdict: approved`.
 
-Add `on <effort>` only if verified.
-
-Report: rounds, model, what the review changed, diff size before/after, fixed and declined findings with reasons, usage if exposed (else say not), pushed or not.
+Report: rounds, the reviewer's model and effort, what the review changed, diff size before/after, fixed and declined findings with reasons, usage if exposed (else say not), pushed or not.

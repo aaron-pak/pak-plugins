@@ -18,11 +18,6 @@
       "description": "Write or revise an agent skill so it gives the model only the guidance it needs: start thin, write for the user's intent, and offer your own ideas as proposals the user picks from."
     },
     {
-      "name": "deeper-task",
-      "source": "plugins/deeper-task",
-      "description": "Ask for a deeper version of a task, not a bigger one: what an expert would do, the rawest material, their methods and tools, and an outside check, then a rewritten prompt. From Felix Rieseberg."
-    },
-    {
       "name": "eli5",
       "source": "plugins/eli5",
       "description": "Explain a topic to a complete beginner as an HTML artifact with big pictures and few words."
