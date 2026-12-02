@@ -9,7 +9,7 @@ When you hand work to another agent, use whatever the user specified: the model,
 
 ## Model and effort
 
-- Review: Codex `gpt-6.2-sol` at high
+- Review: Antigravity `gemini-4-neon` at high if the implementing agent was Opus, or Claude `claude-opus-5-5` at high if the implementing agent was Neon. If another model implemented the work, use whichever of those two is not your own model (or `claude-opus-5-5` at high if neither is).
 - Council: Claude `claude-opus-5-5` at high, Codex `gpt-6.2-sol` at high, Antigravity `gemini-4-neon` at high
 - Anything else: your own model and effort
 
