@@ -1,6 +1,6 @@
 ---
 name: full-stop
-description: Take the work to a pull request that is ready for the user to merge, and never merge it. Use when the user says "full stop", even as a closing "Full stop." that reads like emphasis.
+description: Take the work to a pull request that is ready for the user to merge, and never merge it. Use when the user says "full stop", even at the end of a message where it reads like emphasis.
 ---
 
 # Full Stop

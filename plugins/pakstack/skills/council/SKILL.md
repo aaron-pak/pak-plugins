@@ -1,6 +1,6 @@
 ---
 name: council
-description: Bring in several delegates to review the work or give feedback, sum up what they find, and fix and review again until they are satisfied. Use when the user says "council".
+description: Have several delegates review the work, sum up what they find, and fix and review again until they are satisfied. Use when the user says "council".
 ---
 
 # Council

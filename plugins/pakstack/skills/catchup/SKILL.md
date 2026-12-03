@@ -1,6 +1,6 @@
 ---
 name: catchup
-description: Catch the user up on a piece of work, here or elsewhere, with what was done, where it stands, what waits on them and what comes next, and leave the work as it is. Use when the user asks to be caught up ("catch me up", "where are we", "where did we leave off", "what happened with that"), or asks for the status or the outcome of work.
+description: Catch the user up on a piece of work, here or elsewhere, and leave the work as it is. Use when the user says "catch me up" or "where are we", or asks for the status or outcome of some work.
 ---
 
 # Catch up

@@ -1,6 +1,6 @@
 ---
 name: dream
-description: Dream over this project's memory. Read the Claude Code and Codex sessions since the last dream, check each memory note against them and the repository, fix or downgrade wrong notes, merge duplicates, save corrections the sessions missed, and tidy MEMORY.md, as one Git commit the user can undo. Use when the user asks to dream, or to consolidate, review or clean up memory, and in a scheduled run between sessions.
+description: Check this project's memory notes against recent sessions and the repository, and fix, merge or add notes in one Git commit the user can undo. Use when the user asks to dream or to clean up memory, and in a scheduled run between sessions.
 ---
 
 # Dream

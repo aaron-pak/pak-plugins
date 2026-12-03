@@ -1,0 +1,5 @@
+interface:
+  display_name: "Own the Codebase"
+  short_description: "Work on the codebase as its owner"
+policy:
+  allow_implicit_invocation: false

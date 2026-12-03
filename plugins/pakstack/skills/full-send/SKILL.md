@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Take the work to a merged pull request on your own, from proof and review through CI to the merge. Use when the user says "full send".
+description: Take the work to a merged pull request on your own, through proof, review and CI. Use when the user says "full send".
 ---
 
 # Full Send

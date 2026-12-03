@@ -1,6 +1,6 @@
 ---
 name: takeover
-description: Take over earlier, unfinished work and finish it without a check-in, up to a pull request that is ready for the user to merge. Use when the user asks you to take over a pull request, a branch, a thread or other earlier work, or to finish earlier work for them.
+description: Take over earlier unfinished work and finish it without checking in, up to a pull request that is ready for the user to merge. Use when the user asks you to take over or finish earlier work.
 ---
 
 # Takeover

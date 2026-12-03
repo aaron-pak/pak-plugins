@@ -1,0 +1,5 @@
+interface:
+  display_name: "Show Your Work"
+  short_description: "Show the material behind a conclusion and how you got there"
+policy:
+  allow_implicit_invocation: false

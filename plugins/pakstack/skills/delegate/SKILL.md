@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: How to hand work to another agent, with which model, effort and tool, and what to tell the user. Use before you start a subagent, a delegate, a reviewer or a council, or send one a follow-up.
+description: Choose the model, effort and tool for handing work to another agent, and tell the user what you chose. Use before you start or message a subagent, delegate, reviewer or council member.
 ---
 
 # Delegate

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Gradient Descent"
+  short_description: "Read my messages for intent and direction, not literal wording"
+policy:
+  allow_implicit_invocation: false

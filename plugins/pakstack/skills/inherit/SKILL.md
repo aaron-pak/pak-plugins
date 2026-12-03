@@ -1,6 +1,6 @@
 ---
 name: inherit
-description: Take ownership of earlier, unfinished work, judge it against its intent and the project as it is now, and come back to the user with a call to continue, rework or drop it. Use when the user asks you to inherit earlier work, pick it back up, resume or revisit it, take a fresh look at it, bring an old branch or pull request up to date, or decide what should happen to it.
+description: Take ownership of earlier unfinished work, judge it against the project as it is now, and recommend whether to continue, rework or drop it. Use when the user asks you to inherit, resume or revisit earlier work.
 ---
 
 # Inherit

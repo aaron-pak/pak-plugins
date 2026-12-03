@@ -1,6 +1,6 @@
 ---
 name: principle-own-the-codebase
-description: "Work on a codebase as its owner and long-term maintainer, whose design calls are yours to make. Use when changing code, deciding how something should be built, or tempted to work around a design instead of fixing it."
+description: Work on a codebase as its owner, whose design calls are yours to make. Use when changing code or deciding how something should be built.
 disable-model-invocation: true
 ---
 

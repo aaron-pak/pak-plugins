@@ -1,6 +1,6 @@
 ---
 name: create-skill
-description: Write or revise an agent skill so it gives the model only the guidance it needs. Use when the user asks to "create a skill", "write a skill", "make this a skill", or to revise, improve, flesh out, rework or trim an existing skill or SKILL.md.
+description: Write or revise an agent skill so it gives the model only the guidance it needs. Use when the user asks to create, write, revise or trim a skill.
 ---
 
 # Create a skill

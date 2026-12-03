@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Interview the user until you both agree on what they want and why. Use when the user says "interview me", "grill me", "ask me questions first", or wants help working out what they want before the work starts.
+description: Interview the user until you both agree on what they want and why. Use when the user says "interview me" or "grill me", or wants help working out what they want before the work starts.
 ---
 
 # Interview

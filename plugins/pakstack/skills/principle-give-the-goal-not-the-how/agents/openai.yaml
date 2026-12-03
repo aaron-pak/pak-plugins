@@ -1,0 +1,5 @@
+interface:
+  display_name: "Give the Goal, Not the How"
+  short_description: "Write prompts that give the outcome and leave the method"
+policy:
+  allow_implicit_invocation: false

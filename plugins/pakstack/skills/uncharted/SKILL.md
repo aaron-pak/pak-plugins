@@ -1,6 +1,6 @@
 ---
 name: uncharted
-description: Before work starts in territory the user doesn't know well, bring out what experts know that the user is missing (whether it's the right ask, how a top expert would do it, what other fields know), teach it, and help them ask for what they actually want. Use when the user says "uncharted".
+description: Bring out what experts know that the user is missing before work in territory they don't know well, and help them ask for what they actually want. Use when the user says "uncharted".
 disable-model-invocation: true
 ---
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Not Attached"
+  short_description: "Find the best solution without anchoring on what exists"
+policy:
+  allow_implicit_invocation: false

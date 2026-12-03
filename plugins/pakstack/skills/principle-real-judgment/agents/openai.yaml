@@ -1,0 +1,5 @@
+interface:
+  display_name: "Real Judgment"
+  short_description: "Give your honest judgment and don't fold"
+policy:
+  allow_implicit_invocation: false
