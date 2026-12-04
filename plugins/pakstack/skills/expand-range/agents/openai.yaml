@@ -1,0 +1,5 @@
+interface:
+  display_name: "Expand Range"
+  short_description: "Teach me the expert terms for what I'm describing, here and in related fields"
+policy:
+  allow_implicit_invocation: false

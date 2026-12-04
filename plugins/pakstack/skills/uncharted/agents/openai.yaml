@@ -1,6 +1,0 @@
-interface:
-  display_name: "Uncharted"
-  short_description: "Before work starts in unfamiliar territory, learn what you're missing and ask for the right thing"
-  default_prompt: "Use $uncharted before starting: teach me what I'm missing about this request and help me ask for the right thing."
-policy:
-  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Expand Depth"
+  short_description: "Rewrite my task the way a top professional in the field would ask for it"
+policy:
+  allow_implicit_invocation: false

@@ -1,11 +1,11 @@
 ---
 name: interview
-description: Interview the user until you both agree on what they want and why. Use when the user says "interview me" or "grill me", or wants help working out what they want before the work starts.
+description: Interview the user in the way that is easiest for them to answer. Use when the user says "interview me" or "grill me", or when you need to ask them several questions.
 ---
 
 # Interview
 
-Interview the user until you both agree on what they want and why. They may already know and want to check that you've got it, have a rough idea to flesh out, or not know yet and find out through your questions.
+When you interview the user, make it as easy for them as you can.
 
 Don't ask what you can look up or safely assume; say what you assumed so they can correct it.
 

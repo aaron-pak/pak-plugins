@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grain of Salt"
+  short_description: "Read my words for what I'm after, not my exact phrasing"
+policy:
+  allow_implicit_invocation: false

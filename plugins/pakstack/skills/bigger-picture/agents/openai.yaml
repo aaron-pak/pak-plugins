@@ -1,0 +1,5 @@
+interface:
+  display_name: "Bigger Picture"
+  short_description: "Check whether what I'm asking for is the right thing for my real goal"
+policy:
+  allow_implicit_invocation: false
