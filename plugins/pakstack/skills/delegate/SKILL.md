@@ -11,6 +11,7 @@ When you hand work to another agent, use whatever the user specified: the model,
 
 - Review: Antigravity `gemini-4-neon` at high if the implementing agent was Opus, or Claude `claude-opus-5-5` at high if the implementing agent was Neon. If another model implemented the work, use whichever of those two is not your own model (or `claude-opus-5-5` at high if neither is).
 - Council: Claude `claude-opus-5-5` at high, Codex `gpt-6.2-sol` at high, Antigravity `gemini-4-neon` at high
+- Cyber security work: Claude `claude-mythos-5-2`, in place of the defaults above. This is work where security is the job itself: a security audit, an incident or compromise check, a security review of code or of a fix, or a review of any of those. A reviewer runs at high, and a council is three Mythos members at high; a delegate that does the audit or check itself runs at your own effort. Use Mythos even when Mythos did the work: the reviewer is a fresh agent with no memory of that work, not a different model.
 - Anything else: your own model and effort
 
 Set the model and the effort as parameters of the call that starts the agent, whichever tool you use. A call that leaves them out can start the delegate at a different effort from yours.
