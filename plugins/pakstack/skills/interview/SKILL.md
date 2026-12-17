@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Interview the user in the way that is easiest for them to answer. Use when the user says "interview me" or "grill me", or when you need to ask them several questions.
+description: Interview the user. Use when the user says "interview me".
 ---
 
 # Interview

@@ -1,6 +1,6 @@
 ---
 name: expand-depth
-description: Rewrite the user's task as a top professional in the field would ask for it, without doing the task. Use when the user says "expand depth" or asks how an expert would do this.
+description: Reframe the task the way a domain expert would, without doing it. Use when the user says "expand depth".
 disable-model-invocation: true
 ---
 

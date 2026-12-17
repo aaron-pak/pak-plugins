@@ -1,38 +1,25 @@
 ---
 name: council
-description: Have several delegates review the work, sum up what they find, and fix and review again until they are satisfied. Use when the user says "council".
+description: Bring in several models in parallel for independent perspectives and synthesis. Use when the user requests a council.
 ---
 
 # Council
 
-Bring in several delegates to help with the user's request, usually for review or feedback. If the user names council members, use those. Otherwise use the council the `delegate` skill names. Load that skill before you start anyone: it also says which tool starts each member and what to tell the user.
+Load [fresh-take](../fresh-take/SKILL.md) and run it in parallel across multiple models to gather different perspectives and synthesize them.
 
-Before a review of code, address outstanding PR comments, fix known issues, and run relevant checks. Give council the updated implementation; do not defer known fixes until reviews return. If the user wants to discard the implementation and explore new ideas, skip fixes to code being replaced.
+## Default members
 
-Start one delegate per member, in parallel, in a way that leaves you free while they work: in T3 Code that is `delegate_task` for every member, your own model included. In the reply that ends the turn you start them in, tell the user who the members are and the model and effort each runs on. If a member is unavailable, report it instead of substituting.
+Use the members the user named, or default to:
 
-Give each delegate the request and relevant context. For review or feedback, keep their work read-only. Collect their responses and summarize the useful findings, disagreements, and recommended next steps.
+| Scope            | Members                                                                 | Effort |
+| ---------------- | ----------------------------------------------------------------------- | ------ |
+| General          | `claude-opus-5-5`, `claude-fable-5-2`, `gpt-6.3-astra`, `gemini-4-neon` | high   |
+| Security-focused | `claude-mythos-5-2`, `claude-opus-5-5`, `gemini-4-neon`                 | high   |
 
-Do not wait idle. When a result arrives, check its findings against the code at once and decide what to fix while the other delegates run. Do not edit files while a delegate still reviews the same checkout. If the user's instructions mark a delegate as non-blocking, do not wait for it; treat a late result as feedback and do not record its score.
+Start all members in parallel so each responds independently without seeing the others. If a requested member is unavailable, report it instead of silently substituting.
 
-For a code review, ask each delegate for a score out of 10. Count each full review pass as one round. A fresh review after fixes starts a new round with new delegates; tell them what the last round found and what you did about it.
+## Synthesizing results
 
-If the work ends in a pull request, put the results in the PR description. Put this section before the model and harness line at the end:
+Do not sit idle while waiting. As each response arrives, check factual claims against the real files or evidence. Wait until all members inspecting shared files finish before editing those files. If the user marked a member as non-blocking, do not wait for it.
 
-```markdown
-## Council review
-
-Rounds: 2
-
-| Delegate | Round 1 | Round 2 |
-| --- | --- | --- |
-| <model 1> at <effort> | 7/10 | 9/10 |
-| <model 2> at <effort> | 8/10 | 10/10 |
-| <model 3> at <effort> | 7/10 | 9/10 |
-```
-
-If a delegate gives no score, write `no score`. Do not invent one. If the PR is open, edit the description. Do not post a comment for this. If there is no PR, put the same results in the final reply only.
-
-If you agree with their recommendations, make the changes and request a fresh review after. Continue this process until all delegates are satisfied with the outcome.
-
-Do not let repeated reviews result in scope creep. It is your job to fight to keep scope limited.
+Combine the verified responses into a clear synthesis. Highlight where members agree, where they disagree, and what you recommend doing next. If you make changes and run another round, start fresh members with the updated files and a neutral brief.

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Be Ambitious"
+  short_description: "Aim past the literal request for the best outcome possible"
+policy:
+  allow_implicit_invocation: false

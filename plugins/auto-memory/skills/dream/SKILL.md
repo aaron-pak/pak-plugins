@@ -1,6 +1,6 @@
 ---
 name: dream
-description: Check this project's memory notes against recent sessions and the repository, and fix, merge or add notes in one Git commit the user can undo. Use when the user asks to dream or to clean up memory, and in a scheduled run between sessions.
+description: Reconcile project memory notes against recent sessions and the repo. Use when the user asks to dream or clean up memory.
 ---
 
 # Dream

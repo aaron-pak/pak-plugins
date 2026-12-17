@@ -1,5 +1,5 @@
 interface:
   display_name: "Ready PR"
-  short_description: "Shared workflow that full-send and full-stop read"
+  short_description: "Take work autonomously to a ready-to-merge PR"
 policy:
   allow_implicit_invocation: false

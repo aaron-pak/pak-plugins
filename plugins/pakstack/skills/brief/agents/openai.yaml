@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brief"
+  short_description: "Write a scannable, action-focused summary"
+policy:
+  allow_implicit_invocation: false

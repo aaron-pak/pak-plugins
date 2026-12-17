@@ -1,6 +1,6 @@
 ---
 name: principle-gradient-descent
-description: Read each round of the user's feedback as a rough direction toward what they want, not a literal instruction. Use when the user is iterating on an output toward something they can't describe exactly yet.
+description: Treat iterative feedback as a rough direction rather than a literal spec. Use when iterating toward an open-ended goal.
 disable-model-invocation: true
 ---
 

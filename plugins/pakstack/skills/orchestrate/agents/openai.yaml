@@ -1,6 +1,6 @@
 interface:
   display_name: "Orchestrate"
-  short_description: "Lead delegates through the work and check what they produce"
-  default_prompt: "Use $orchestrate to lead this task, with delegates doing the work while you own the decisions and check their output."
+  short_description: "Lead subagents through the work and check what they produce"
+  default_prompt: "Use $orchestrate to lead this task, with subagents doing the work while you own the decisions and check their output."
 policy:
   allow_implicit_invocation: false

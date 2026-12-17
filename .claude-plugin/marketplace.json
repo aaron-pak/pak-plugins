@@ -20,12 +20,6 @@
       "description": "Claude Code's auto memory for Codex only: the same memory prompt, MEMORY.md index, and memory_list, memory_read and memory_write tools, over one store in ~/.agents/memory that Claude Code's own auto memory can share. Its dream skill, in Claude Code too, checks the memory against recent sessions of both and fixes it, one Git commit at a time. From Anthropic's Claude Code and Claude cookbooks."
     },
     {
-      "name": "create-skill",
-      "source": "./plugins/create-skill",
-      "strict": false,
-      "description": "Write or revise an agent skill so it gives the model only the guidance it needs: start thin, write for the user's intent, and offer your own ideas as proposals the user picks from."
-    },
-    {
       "name": "effort-keywords",
       "source": "./plugins/effort-keywords",
       "description": "Keywords that set the effort of one turn, the way ultrathink does: type superthink or hthink anywhere in a prompt to run that turn at high effort, midthink or mthink for medium, or xthink for xhigh. The session's own effort is left alone, so the next turn runs as before. Add or change keywords in /config. Claude Code only."
@@ -35,6 +29,12 @@
       "source": "./plugins/pakstack",
       "strict": false,
       "description": "Small skills for how Aaron works with agents, such as interview, which sets how the user likes to be asked questions. Also carries skills that began as Theo Browne's tstack, such as full-send, which takes a change to a merged pull request, and HumanLayer's show-me, which explains the current topic visually."
+    },
+    {
+      "name": "writing-skills",
+      "source": "./plugins/writing-skills",
+      "strict": false,
+      "description": "Write or revise agent skills with only the guidance a capable model needs: design alongside the prompt and workflows around the skill, start thin, and test against real model behavior."
     }
   ]
 }

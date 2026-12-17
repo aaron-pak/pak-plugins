@@ -1,6 +1,6 @@
 ---
 name: principle-give-the-goal-not-the-how
-description: Write prompts that give a model the outcome, the reasons and the limits, and leave the method to its judgment. Use when writing or revising a prompt, skill, instruction file or brief for another agent.
+description: Give models the goal and constraints rather than prescribing the method. Use when writing prompts, skills, or agent instructions.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: file-pr
-description: File a concise pull request with a plain-language title and description. Use when the user asks to file, open or create a PR.
+description: Open a clean pull request for the current branch. Use when the user asks to file or create a PR.
 ---
 
 # File PR
@@ -31,6 +31,6 @@ End the description with the public model name and harness that made the changes
 
 Before submission, check the title, description, quotes, and attachments for secrets and private details.
 
-Open a real PR rather than a draft so review bots run. If `gh pr create` fails because the GraphQL rate limit is used up, open it through REST with `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked to babysit it, continue with the `babysit-pr` skill.
+Open a real PR rather than a draft so review bots run. If `gh pr create` fails because the GraphQL rate limit is used up, open it through REST with `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`. If the user also asked to babysit it, continue with [babysit-pr](../babysit-pr/SKILL.md).
 
-Do not post a follow-up PR comment unless it serves the user's request. When a comment is needed, use the `leaving-pr-comments` skill.
+Do not post a follow-up PR comment unless it serves the user's request. When a comment is needed, use [leaving-pr-comments](../leaving-pr-comments/SKILL.md).

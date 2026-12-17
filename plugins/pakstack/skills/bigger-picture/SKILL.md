@@ -1,6 +1,6 @@
 ---
 name: bigger-picture
-description: Question whether the user's ask is the right one for what they are really trying to achieve. Use when the user says "bigger picture" or asks whether they are solving the right problem.
+description: Step back and check whether we are solving the right problem. Use when the user says "bigger picture".
 disable-model-invocation: true
 ---
 

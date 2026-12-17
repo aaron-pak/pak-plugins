@@ -1,6 +1,6 @@
 ---
 name: evals
-description: Design, audit, run and hillclimb trustworthy agent evals in any framework or harness. Use when building an eval, checking whether a prompt, skill, instruction or model change helped, or diagnosing noisy or surprising scores.
+description: Principles of good agent evals. Use when working on evals.
 ---
 
 # Evals

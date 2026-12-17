@@ -1,6 +1,6 @@
 ---
 name: expand-range
-description: Teach the user the expert terms for something they can only describe roughly, in its own field and in related fields, so they can frame it themselves. Use when the user says "expand range" or asks what something is called.
+description: Teach expert terms and cross-field framing for a rough idea. Use when the user says "expand range".
 disable-model-invocation: true
 ---
 

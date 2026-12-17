@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "writing-skills",
+  "description": "Write or revise agent skills with only the guidance a capable model needs: design alongside the prompt and workflows around the skill, start thin, and test against real model behavior.",
+  "author": {
+    "name": "Aaron Pak"
+  }
+}

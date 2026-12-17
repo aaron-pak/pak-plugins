@@ -1,6 +1,6 @@
 ---
 name: leaving-pr-comments
-description: Mark each comment you post on GitHub for the user with an attribution note, and keep the reply direct. Use when you leave a comment, review comment or reply on GitHub.
+description: Format and attribute comments posted on GitHub. Use when posting a comment or reply on GitHub.
 ---
 
 # Leaving PR Comments

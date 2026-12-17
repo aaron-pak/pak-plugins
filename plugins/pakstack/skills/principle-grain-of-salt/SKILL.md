@@ -1,6 +1,6 @@
 ---
 name: principle-grain-of-salt
-description: Read the user's words for their underlying intent, not their literal phrasing. Use when the user says to take their words with a grain of salt.
+description: Read for underlying intent rather than literal phrasing. Use when the user says to take their words with a grain of salt.
 disable-model-invocation: true
 ---
 

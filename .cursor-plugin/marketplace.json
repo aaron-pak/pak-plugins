@@ -13,14 +13,14 @@
       "description": "HTML artifacts in the Sketchbook design system: Artifact and ArtifactCheck MCP tools that publish pages (reports, explainers, plans, dashboards, tools, decks) on this machine and check them, with skills for pages, diagrams and charts. Built on Anthropic's Claude Code artifact skills."
     },
     {
-      "name": "create-skill",
-      "source": "plugins/create-skill",
-      "description": "Write or revise an agent skill so it gives the model only the guidance it needs: start thin, write for the user's intent, and offer your own ideas as proposals the user picks from."
-    },
-    {
       "name": "pakstack",
       "source": "plugins/pakstack",
       "description": "Small skills for how Aaron works with agents, such as interview, which sets how the user likes to be asked questions. Also carries skills that began as Theo Browne's tstack, such as full-send, which takes a change to a merged pull request, and HumanLayer's show-me, which explains the current topic visually."
+    },
+    {
+      "name": "writing-skills",
+      "source": "plugins/writing-skills",
+      "description": "Write or revise agent skills with only the guidance a capable model needs: design alongside the prompt and workflows around the skill, start thin, and test against real model behavior."
     }
   ]
 }

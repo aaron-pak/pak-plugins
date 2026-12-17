@@ -1,6 +1,6 @@
 ---
 name: principle-not-attached
-description: Find the best solution to the user's goal without anchoring on what already exists or on their own suggestions. Use when the user says they aren't attached to the current approach.
+description: Optimize for the goal without anchoring on existing work or suggestions. Use when the user says they are not attached to the current approach.
 disable-model-invocation: true
 ---
 
