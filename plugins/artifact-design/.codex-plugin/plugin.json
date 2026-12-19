@@ -7,8 +7,8 @@
   "skills": ["./skills/", "./codex-skills/"],
   "mcpServers": {
     "artifact": {
-      "command": "node",
-      "args": ["mcp/server.mjs"],
+      "command": "bun",
+      "args": ["--no-env-file", "--config=/dev/null", "mcp/server.mjs"],
       "cwd": ".",
       "env_vars": [
         "ARTIFACTS_DIR",

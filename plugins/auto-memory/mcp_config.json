@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "memory": {
-      "command": "node",
-      "args": ["${PLUGIN_ROOT}/mcp/server.mjs"]
+      "command": "bun",
+      "args": ["--no-env-file", "--config=/dev/null", "${PLUGIN_ROOT}/mcp/server.mjs"]
     }
   }
 }

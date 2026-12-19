@@ -7,16 +7,16 @@ description: Reconcile project memory notes against recent sessions and the repo
 
 A dream reads what happened in this project's recent sessions and rewrites the project's memory to match. It corrects notes that turned out wrong, so later sessions don't repeat the mistake.
 
-A helper does the parts that need care: it finds the sessions, shows them as text, holds a lock so two dreams don't run at once, and commits the result to Git. It is `scripts/dream.mjs` in this skill's folder (the folder that holds this file). Run it with `node` from the project's folder. Below, `dream.mjs` stands for its full path.
+A helper does the parts that need care: it finds the sessions, shows them as text, holds a lock so two dreams don't run at once, and commits the result to Git. It is `scripts/dream.mjs` in this skill's folder (the folder that holds this file). Run it with `bun --no-env-file --config=/dev/null` from the project's folder so project `.env` and `bunfig.toml` files don't affect it. Below, `bun dream.mjs` stands for `bun --no-env-file --config=/dev/null <full path to dream.mjs>`.
 
 ## Steps
 
-1. Run `node dream.mjs begin`. It takes the lock, commits this project's memory changes not yet in Git, lists the sessions to read, oldest first, and prints the dream's instructions. Follow them. When begin can't tell which session runs it, it gives the dream a token and prints every later command with `--token`: run them as printed.
-2. Read every listed session in full with `node dream.mjs digest <session id>`, page by page. After each session, save what it taught you before you read the next. Check, fix and tidy the memory as the instructions say.
+1. Run `bun dream.mjs begin`. It takes the lock, commits this project's memory changes not yet in Git, lists the sessions to read, oldest first, and prints the dream's instructions. Follow them. When begin can't tell which session runs it, it gives the dream a token and prints every later command with `--token`: run them as printed.
+2. Read every listed session in full with `bun dream.mjs digest <session id>`, page by page. After each session, save what it taught you before you read the next. Check, fix and tidy the memory as the instructions say.
 3. Run finish with a summary of what changed and why, passed on standard input so the shell reads none of it:
 
    ```
-   node dream.mjs finish --summary-file - <<'SUMMARY'
+   bun dream.mjs finish --summary-file - <<'SUMMARY'
    <what changed and why>
    SUMMARY
    ```
@@ -25,7 +25,7 @@ A helper does the parts that need care: it finds the sessions, shows them as tex
 
 4. Tell the user, in a few plain sentences, what changed and why, and how to undo it. Say that the commit also holds any note another session saved in this memory while the dream ran.
 
-If you must stop before step 3, run `node dream.mjs abort` so the lock doesn't block the next dream.
+If you must stop before step 3, run `bun dream.mjs abort` so the lock doesn't block the next dream.
 
 The dream belongs to the session that began it. If begin, finish or abort says another dream holds the lock, stop and tell the user. Don't abort it or begin with `--force`: those are for the user, who knows whether that dream died.
 
@@ -36,7 +36,7 @@ Codex's sandbox keeps the memory folder and its Git history read-only. So take t
 - Begin, check, finish and abort with the `memory_dream` tool (`action` `begin`, `check`, `finish` with a `summary`, or `abort`), not with the helper. Its output is the same.
 - Call `memory_dream` with `check` after each session you read, too. The shell can't mark the dream's lock as still at work, and a lock left alone for hours is taken over.
 - Write notes with the `memory_write` tool. It replaces a file only with the version `memory_read` gave you, so `memory_read` each file before you change it.
-- Read sessions with your shell as usual: `node dream.mjs digest <session id>` works in the sandbox.
+- Read sessions with your shell as usual: `bun dream.mjs digest <session id>` works in the sandbox.
 
 If there is no `memory_dream` tool, run the helper's `begin`, `finish` and `abort` with escalated permissions. If no one can approve them, stop and tell the user.
 

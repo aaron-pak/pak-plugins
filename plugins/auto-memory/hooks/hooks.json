@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT:-$PLUGIN_ROOT}/mcp/hook.mjs\"",
+            "command": "bun --no-env-file --config=/dev/null \"${CLAUDE_PLUGIN_ROOT:-$PLUGIN_ROOT}/mcp/hook.mjs\"",
             "timeout": 10,
             "additionalContextLimit": 24000
           }

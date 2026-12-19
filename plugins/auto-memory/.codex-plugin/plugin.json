@@ -8,8 +8,8 @@
   "hooks": "./hooks/hooks.json",
   "mcpServers": {
     "memory": {
-      "command": "node",
-      "args": ["mcp/server.mjs"],
+      "command": "bun",
+      "args": ["--no-env-file", "--config=/dev/null", "mcp/server.mjs"],
       "cwd": ".",
       "env_vars": ["AGENT_MEMORY_DIR", "CODEX_HOME", "CLAUDE_CONFIG_DIR"],
       "default_tools_approval_mode": "approve",

@@ -399,7 +399,7 @@ async function runSystemChecks(tab, label) {
       for (const line of lines.slice(0, MAX_CHECK_LINES)) add("system", `${clip(name, 40)}: ${clip(line.replace(/\s+/g, " ").trim(), 300)}`, label);
       if (lines.length > MAX_CHECK_LINES) add("system", `${clip(name, 40)}: ${lines.length - MAX_CHECK_LINES} more`, label);
     } catch (error) {
-      add("note", `the design system's ${clip(name, 40)} check could not run (${clip(String(error.message).split("\n")[0].replace(/^page\.evaluate: /, ""), 120)})`);
+      add("note", `the design system's ${clip(name, 40)} check could not run (${clip(String(error.message).split("\n")[0].replace(/^(?:page\.)?evaluate: /, ""), 120)})`);
     }
   }
 }
@@ -1198,7 +1198,7 @@ async function betweenWidths(tab, widest, narrowest) {
           }
         } catch (error) {
           asking = asking.filter((other) => other !== check);
-          add("note", `the design system's ${clip(name, 40)} check could not run between the widths shown (${clip(String(error.message).split("\n")[0].replace(/^page\.evaluate: /, ""), 120)})`);
+          add("note", `the design system's ${clip(name, 40)} check could not run between the widths shown (${clip(String(error.message).split("\n")[0].replace(/^(?:page\.)?evaluate: /, ""), 120)})`);
         }
       }
     }
