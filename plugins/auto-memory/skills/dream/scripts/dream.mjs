@@ -232,7 +232,7 @@ function isObject(input) {
 function isObjectKeyword(input) {
   return typeof input === "object" && input !== null || isFunction(input);
 }
-var hasProperty = /* @__PURE__ */ dual(2, (self, property) => isObjectKeyword(self) && (property in self));
+var hasProperty = /* @__PURE__ */ dual(2, (self, property) => isObjectKeyword(self) && property in self);
 var isTagged = /* @__PURE__ */ dual(2, (self, tag) => hasProperty(self, "_tag") && self["_tag"] === tag);
 function isError(input) {
   return input instanceof Error;
@@ -2006,19 +2006,6 @@ var findFirst = /* @__PURE__ */ dual(2, (self, f) => {
   }
   return none2();
 });
-var constEmpty = {
-  [Symbol.iterator]() {
-    return constEmptyIterator;
-  }
-};
-var constEmptyIterator = {
-  next() {
-    return {
-      done: true,
-      value: undefined
-    };
-  }
-};
 
 // node_modules/.bun/effect@4.1.5/node_modules/effect/dist/Array.js
 var Array2 = globalThis.Array;
@@ -7480,7 +7467,7 @@ function findMessage(issue) {
     return;
   if (issue._tag === "Encoding")
     return findMessage(issue.issue);
-  const annotations = issue._tag === "Filter" ? issue.filter.annotations : ("annotations" in issue) ? issue.annotations : issue.ast.annotations;
+  const annotations = issue._tag === "Filter" ? issue.filter.annotations : "annotations" in issue ? issue.annotations : issue.ast.annotations;
   const message = annotations?.[issue._tag === "MissingKey" ? "messageMissingKey" : issue._tag === "UnexpectedKey" ? "messageUnexpectedKey" : "message"];
   if (typeof message === "string")
     return message;
@@ -8528,7 +8515,7 @@ var Objects = class extends ASTNodeImpl {
         for (let index = 0;index < props.length; index++) {
           const property = props[index];
           const name = property.name;
-          const hasKey = property.ownOnly ? Object.hasOwn(record, name) : (name in record);
+          const hasKey = property.ownOnly ? Object.hasOwn(record, name) : name in record;
           const value = hasKey ? record[name] : missing;
           const exit = property.parser(value, options);
           if (!effectIsExit(exit)) {
@@ -8600,7 +8587,7 @@ function stepProperty(s, p, exit) {
 }
 var parsePropertiesOptions = {
   onItem(s, p) {
-    if (!(p.ownOnly ? Object.hasOwn(s.input, p.name) : (p.name in s.input))) {
+    if (!(p.ownOnly ? Object.hasOwn(s.input, p.name) : p.name in s.input)) {
       return p.parser(missing, s.options);
     }
     const value = s.input[p.name];
@@ -8736,7 +8723,7 @@ var emptyCandidates = /* @__PURE__ */ Object.freeze([]);
 var getRuntimeType = (input) => input === null ? "null" : Array.isArray(input) ? "array" : typeof input;
 var objectPrototypeKeys = /* @__PURE__ */ new Set(Reflect.ownKeys(Object.prototype)).add("__proto__");
 var requiresOwnProperty = (key) => objectPrototypeKeys.has(typeof key === "number" ? globalThis.String(key) : key);
-var hasPropertySignature = (input, key) => Object.hasOwn(input, key) || (key in input) && !requiresOwnProperty(key);
+var hasPropertySignature = (input, key) => Object.hasOwn(input, key) || key in input && !requiresOwnProperty(key);
 function getCandidateIndex(types) {
   let index = candidateIndexCache.get(types);
   if (index)
@@ -9331,7 +9318,7 @@ var flip2 = /* @__PURE__ */ memoize((ast) => {
     const flipped = flip2(owner);
     return flipped === owner ? ast : replaceContext(flipped, ast.context);
   }
-  return "flip" in ast ? ast.flip(flip2) : ("recur" in ast) ? ast.recur(flip2) : ast;
+  return "flip" in ast ? ast.flip(flip2) : "recur" in ast ? ast.recur(flip2) : ast;
 });
 function fromConst(ast, value) {
   const succeed = value === 0 ? sameExit : succeed8(value);
@@ -9823,7 +9810,7 @@ var make18 = function make(...args) {
   const [command, cmdArgs = [], options = {}] = args;
   return makeStandardCommand(command, cmdArgs, options);
 };
-var isTemplateString = (u) => Array.isArray(u) && ("raw" in u) && Array.isArray(u.raw);
+var isTemplateString = (u) => Array.isArray(u) && "raw" in u && Array.isArray(u.raw);
 var parseFdName = (name) => {
   const match = /^fd(\d+)$/.exec(name);
   if (match === null)
@@ -12974,7 +12961,7 @@ var log = (...args) => consoleWith((console) => sync(() => {
 var TypeId28 = "~effect/cli/CliError";
 var isCliError = (u) => hasProperty(u, TypeId28);
 var userMessage = "~effect/cli/CliError/userMessage";
-var getUserMessage = (error) => (userMessage in error) && typeof error[userMessage] === "string" ? error[userMessage] : undefined;
+var getUserMessage = (error) => userMessage in error && typeof error[userMessage] === "string" ? error[userMessage] : undefined;
 
 class UnrecognizedOption extends (/* @__PURE__ */ TaggedError3(`${TypeId28}/UnrecognizedOption`)("UnrecognizedOption", {
   option: String6,
@@ -19103,7 +19090,7 @@ var beginsDream = (entry) => {
     return start >= 0 && words[start] === "node" && words.slice(start + 2).includes("begin");
   });
 };
-var END = Symbol("end");
+var END = /* @__PURE__ */ Symbol("end");
 function outsideDreams(items) {
   const calls = new Map;
   const kinds = [];

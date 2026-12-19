@@ -286,7 +286,7 @@ function isReadonlyObject(input) {
 function isObjectKeyword(input) {
   return typeof input === "object" && input !== null || isFunction(input);
 }
-var hasProperty = /* @__PURE__ */ dual(2, (self, property) => isObjectKeyword(self) && (property in self));
+var hasProperty = /* @__PURE__ */ dual(2, (self, property) => isObjectKeyword(self) && property in self);
 var isTagged = /* @__PURE__ */ dual(2, (self, tag) => hasProperty(self, "_tag") && self["_tag"] === tag);
 function isError(input) {
   return input instanceof Error;
@@ -9325,7 +9325,7 @@ function findMessage(issue) {
     return;
   if (issue._tag === "Encoding")
     return findMessage(issue.issue);
-  const annotations = issue._tag === "Filter" ? issue.filter.annotations : ("annotations" in issue) ? issue.annotations : issue.ast.annotations;
+  const annotations = issue._tag === "Filter" ? issue.filter.annotations : "annotations" in issue ? issue.annotations : issue.ast.annotations;
   const message = annotations?.[issue._tag === "MissingKey" ? "messageMissingKey" : issue._tag === "UnexpectedKey" ? "messageUnexpectedKey" : "message"];
   if (typeof message === "string")
     return message;
@@ -10572,7 +10572,7 @@ var Objects = class extends ASTNodeImpl {
         for (let index = 0;index < props.length; index++) {
           const property = props[index];
           const name = property.name;
-          const hasKey = property.ownOnly ? Object.hasOwn(record, name) : (name in record);
+          const hasKey = property.ownOnly ? Object.hasOwn(record, name) : name in record;
           const value = hasKey ? record[name] : missing;
           const exit = property.parser(value, options);
           if (!effectIsExit(exit)) {
@@ -10644,7 +10644,7 @@ function stepProperty(s, p, exit) {
 }
 var parsePropertiesOptions = {
   onItem(s, p) {
-    if (!(p.ownOnly ? Object.hasOwn(s.input, p.name) : (p.name in s.input))) {
+    if (!(p.ownOnly ? Object.hasOwn(s.input, p.name) : p.name in s.input)) {
       return p.parser(missing, s.options);
     }
     const value = s.input[p.name];
@@ -10802,7 +10802,7 @@ var emptyCandidates = /* @__PURE__ */ Object.freeze([]);
 var getRuntimeType = (input) => input === null ? "null" : Array.isArray(input) ? "array" : typeof input;
 var objectPrototypeKeys = /* @__PURE__ */ new Set(Reflect.ownKeys(Object.prototype)).add("__proto__");
 var requiresOwnProperty = (key) => objectPrototypeKeys.has(typeof key === "number" ? globalThis.String(key) : key);
-var hasPropertySignature = (input, key) => Object.hasOwn(input, key) || (key in input) && !requiresOwnProperty(key);
+var hasPropertySignature = (input, key) => Object.hasOwn(input, key) || key in input && !requiresOwnProperty(key);
 function getCandidateIndex(types) {
   let index = candidateIndexCache.get(types);
   if (index)
@@ -11444,7 +11444,7 @@ var flip2 = /* @__PURE__ */ memoize((ast) => {
     const flipped = flip2(owner);
     return flipped === owner ? ast : replaceContext(flipped, ast.context);
   }
-  return "flip" in ast ? ast.flip(flip2) : ("recur" in ast) ? ast.recur(flip2) : ast;
+  return "flip" in ast ? ast.flip(flip2) : "recur" in ast ? ast.recur(flip2) : ast;
 });
 function fromConst(ast, value) {
   const succeed = value === 0 ? sameExit : succeed10(value);
@@ -12027,7 +12027,7 @@ var make24 = function make(...args) {
   const [command, cmdArgs = [], options = {}] = args;
   return makeStandardCommand(command, cmdArgs, options);
 };
-var isTemplateString = (u) => Array.isArray(u) && ("raw" in u) && Array.isArray(u.raw);
+var isTemplateString = (u) => Array.isArray(u) && "raw" in u && Array.isArray(u.raw);
 var parseFdName = (name) => {
   const match = /^fd(\d+)$/.exec(name);
   if (match === null)
@@ -18340,7 +18340,7 @@ var TracingEnabled = /* @__PURE__ */ Reference("effect/rpc/Rpc/TracingEnabled", 
   defaultValue: () => "both"
 });
 var WrapperTypeId = "~effect/rpc/Rpc/Wrapper";
-var isWrapper = (u) => (WrapperTypeId in u);
+var isWrapper = (u) => WrapperTypeId in u;
 
 // node_modules/.bun/effect@4.1.5/node_modules/effect/dist/rpc/RpcMessage.js
 var RequestId = (id) => id;
@@ -23260,7 +23260,7 @@ var protocol = /* @__PURE__ */ make43({
       const request = yield* McpServerClient;
       const result = yield* core.resources.read(uri, invocationFromClient(request)).pipe(mapError3(ProtocolError.fromFeature));
       return ReadResourceResult2.make({
-        contents: result.contents.map((content) => ("text" in content) ? {
+        contents: result.contents.map((content) => "text" in content ? {
           uri: content.uri,
           mimeType: content.mimeType,
           text: content.text
@@ -23453,7 +23453,7 @@ var projectContent2 = /* @__PURE__ */ fnUntraced2(function* (content) {
   })), exhaustive2);
   return projected instanceof UnsupportedByProtocol ? yield* projected : projected;
 });
-var projectResourceContents = (content) => ("text" in content) ? {
+var projectResourceContents = (content) => "text" in content ? {
   uri: content.uri,
   mimeType: content.mimeType,
   text: content.text
@@ -23739,7 +23739,7 @@ var projectContent3 = /* @__PURE__ */ fnUntraced2(function* (content) {
     });
   }), exhaustive2);
 });
-var projectResourceContents2 = (content) => ("text" in content) ? {
+var projectResourceContents2 = (content) => "text" in content ? {
   uri: content.uri,
   mimeType: content.mimeType,
   _meta: content._meta,
@@ -24106,7 +24106,7 @@ var protocol4 = /* @__PURE__ */ make43({
       const request = yield* McpServerClient;
       const result = yield* core.resources.read(uri, invocationFromClient(request)).pipe(mapError3(ProtocolError.fromFeature));
       return ReadResourceResult3.make({
-        contents: result.contents.map((content) => ("text" in content) ? {
+        contents: result.contents.map((content) => "text" in content ? {
           uri: content.uri,
           mimeType: content.mimeType,
           _meta: content._meta,
