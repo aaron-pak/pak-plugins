@@ -13,8 +13,8 @@ Use the members the user named, or default to:
 
 | Scope            | Members                                                                 | Effort |
 | ---------------- | ----------------------------------------------------------------------- | ------ |
-| General          | `claude-opus-5-5`, `claude-fable-5-2`, `gpt-6.3-astra`, `gemini-4-neon` | high   |
-| Security-focused | `claude-mythos-5-2`, `claude-opus-5-5`, `gemini-4-neon`                 | high   |
+| General          | `claude-opus-5-6`, `claude-fable-5-2`, `gpt-6.3-astra`, `gemini-4-neon` | high   |
+| Security-focused | `claude-mythos-5-2`, `claude-opus-5-6`, `gemini-4-neon`                 | high   |
 
 Start all members in parallel so each responds independently without seeing the others. If a requested member is unavailable, report it instead of silently substituting.
 

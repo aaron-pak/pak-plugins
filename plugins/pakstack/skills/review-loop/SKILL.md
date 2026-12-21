@@ -15,9 +15,9 @@ Honor whatever model, effort, focus, or count the user gave. Otherwise use the f
 | ----------------------- | ------------------- | ------ |
 | Security-focused review | `claude-mythos-5-2` | high   |
 | Work produced by Claude | `gemini-4-neon`     | high   |
-| Work produced by Gemini | `claude-opus-5-5`   | high   |
+| Work produced by Gemini | `claude-opus-5-6`   | high   |
 | Work produced by GPT    | `gemini-4-neon`     | high   |
-| Other                   | `claude-opus-5-5`   | high   |
+| Other                   | `claude-opus-5-6`   | high   |
 
 If the default or requested reviewer model is unavailable, say so instead of silently substituting another model.
 
