@@ -15,7 +15,7 @@ Honor whatever model, effort, focus, or count the user gave. Otherwise use the f
 | ----------------------- | ------------------- | ------ |
 | Security-focused review | `claude-mythos-5-2` | high   |
 | Work produced by Claude | `gpt-6.3-astra`     | high   |
-| Work produced by Gemini | `claude-opus-5-6`   | high   |
+| Work produced by Gemini | `gpt-6.3-astra`     | high   |
 | Work produced by GPT    | `gemini-4-neon`     | high   |
 | Other                   | `claude-opus-5-6`   | high   |
 
