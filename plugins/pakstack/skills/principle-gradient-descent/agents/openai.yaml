@@ -1,5 +1,0 @@
-interface:
-  display_name: "Gradient Descent"
-  short_description: "While I iterate, read my feedback for direction, not literal wording"
-policy:
-  allow_implicit_invocation: false
