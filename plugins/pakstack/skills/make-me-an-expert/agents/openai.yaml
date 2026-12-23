@@ -1,0 +1,5 @@
+interface:
+  display_name: "Make Me an Expert"
+  short_description: "Teach me the concepts and terms experts use, so we can speak the same language"
+policy:
+  allow_implicit_invocation: false
