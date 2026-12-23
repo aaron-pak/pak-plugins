@@ -1,0 +1,5 @@
+interface:
+  display_name: "Restate"
+  short_description: "Tell me in your own words what you think I'm really after"
+policy:
+  allow_implicit_invocation: false
